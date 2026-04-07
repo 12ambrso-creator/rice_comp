@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Know Your Building | Rice Service</title>
+  <meta name="description" content="Free tips from Rice Service on what to look for in your commercial building before small problems become big repairs. Iowa and Minnesota." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #76232F;
+      --dark:   #1A1A1A;
+      --cream:  #F5F2EE;
+      --metal:  #58646D;
+      --white:  #ffffff;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+      padding: 80px 24px 72px;
+      text-align: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--red);
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 7vw, 68px);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      max-width: 800px;
+      margin: 0 auto 20px;
+      letter-spacing: -1px;
+    }
+    .hero h1 span { color: var(--red); }
+    .hero p {
+      font-size: clamp(15px, 2.5vw, 18px);
+      color: #CCC0C2;
+      max-width: 540px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: 4px;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: background 0.2s;
+    }
+    .hero-cta:hover { background: #8F2A37; }
+
+    /* ── VIDEO SECTION ── */
+    .video-section {
+      background: var(--dark);
+      padding: 0 24px 72px;
+      text-align: center;
+    }
+    .video-wrap {
+      max-width: 420px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .video-wrap video {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .video-caption {
+      color: #88787A;
+      font-size: 12px;
+      margin-top: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── TIPS SECTION ── */
+    .tips {
+      padding: 72px 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .section-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+    .tips h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      margin-bottom: 40px;
+      letter-spacing: -0.5px;
+    }
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .tip-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 28px 24px;
+      border-top: 4px solid var(--red);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .tip-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+    .tip-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+    .tip-card p {
+      font-size: 13.5px;
+      color: var(--metal);
+      line-height: 1.6;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: #DDD8D2;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* ── EXPERT PROFILES ── */
+    .experts {
+      padding: 72px 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .experts h2 {
+      font-size: clamp(22px, 3.5vw, 32px);
+      font-weight: 800;
+      margin-bottom: 32px;
+    }
+    .expert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .expert-card {
+      background: var(--dark);
+      border-radius: 8px;
+      padding: 28px 24px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .expert-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .expert-info h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 3px;
+    }
+    .expert-info .role {
+      font-size: 12px;
+      color: #AA6068;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .expert-info p {
+      font-size: 12.5px;
+      color: #CCC0C2;
+      line-height: 1.6;
+    }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: var(--red);
+      padding: 64px 24px;
+      text-align: center;
+    }
+    .cta-band h2 {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .cta-band p {
+      color: rgba(255,255,255,0.8);
+      font-size: 16px;
+      margin-bottom: 32px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-btn-white {
+      display: inline-block;
+      background: var(--white);
+      color: var(--red);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .cta-btn-white:hover { opacity: 0.9; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 40px 24px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+    .footer-logo span { color: var(--red); }
+    footer p {
+      font-size: 12px;
+      color: #665860;
+    }
+    footer a { color: #AA7078; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-tag">Rice Service &bull; Video Series</span>
+    <h1>Know Your<br/><span>Building</span></h1>
+    <p>Free tips from Rice Service on what to watch for in your commercial building before small issues turn into expensive repairs.</p>
+    <a href="#contact" class="hero-cta">Get a Free Building Assessment</a>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="video-section">
+    <div class="video-wrap">
+      <p style="color:#88787A; font-size:13px; padding-bottom:16px; letter-spacing:1px; text-transform:uppercase; font-weight:600;">Watch: Episode 1 &mdash; Spring Water Damage</p>
+      <!-- Swap in your actual video URL below -->
+      <video controls poster="">
+        <source src="video.mp4" type="video/mp4" />
+        Your browser doesn't support video.
+      </video>
+      <p class="video-caption">Iowa &bull; Minnesota &bull; ricecompanies.com</p>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section class="tips">
+    <p class="section-tag">What to Look For</p>
+    <h2>Signs Your Building Needs Attention</h2>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🏚️</div>
+        <h3>Ceiling Tiles &amp; Water Stains</h3>
+        <p>Discoloration or sagging ceiling tiles are often the first visible sign of a roof leak. Don't wait for it to drip.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🎨</div>
+        <h3>Paint Peeling or Bubbling</h3>
+        <p>Peeling paint on interior walls or near window frames points to moisture infiltration from outside.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌊</div>
+        <h3>Water Streaks on Walls</h3>
+        <p>Dark streaks running down interior walls or in stairwells mean water is traveling inside your building envelope.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🚪</div>
+        <h3>Wet Carpet Near Walls</h3>
+        <p>Water travels in unexpected directions. Wet carpet near a base wall is rarely from a spill — check the exterior.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">❄️</div>
+        <h3>Roof Damage from Freeze-Thaw</h3>
+        <p>Midwest winters are brutal on flat roofs. Cracks, membrane bubbles, and pooling water after thaw all need attention.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🚧</div>
+        <h3>Parking Lot Cracks</h3>
+        <p>Small asphalt cracks expand fast with salt and snowmelt. Catching them early saves thousands in full repaving.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EXPERTS -->
+  <section class="experts">
+    <p class="section-tag">Meet the Team</p>
+    <h2>The People Behind the Tips</h2>
+    <div class="expert-grid">
+      <div class="expert-card">
+        <div class="expert-avatar">JS</div>
+        <div class="expert-info">
+          <h3>Jason Stoesz</h3>
+          <div class="role">Service Project Manager<br/>Sauk Rapids, MN</div>
+          <p>Jason leads service projects across Minnesota, specializing in diagnosing water infiltration and coordinating fast-response repairs.</p>
+        </div>
+      </div>
+      <div class="expert-card">
+        <div class="expert-avatar">JM</div>
+        <div class="expert-info">
+          <h3>Justin McDowell</h3>
+          <div class="role">Service Sales Manager<br/>Cedar Falls, IA</div>
+          <p>Justin works with Iowa building owners and managers to assess maintenance needs before they become emergency calls.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band" id="contact">
+    <h2>Questions About Your Building?</h2>
+    <p>Rice Service covers Iowa and Minnesota. Reach out anytime — we'll come take a look.</p>
+    <a href="https://www.ricecompanies.com/contact" class="cta-btn-white">Contact Rice Service</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo"><span>RICE</span> SERVICE</div>
+    <p>Facility Repair &amp; Maintenance &nbsp;&bull;&nbsp; <a href="https://www.ricecompanies.com">ricecompanies.com</a></p>
+  </footer>
+
+</body>
+</html>

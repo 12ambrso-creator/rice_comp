@@ -121,13 +121,13 @@
       <div class="nav-item">
         <a href="#" class="nav-link active">Departments <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><polyline points="2,4 6,8 10,4"/></svg></a>
         <div class="nav-dropdown" role="menu">
-          <a href="department.html?dept=Operations" role="menuitem">Operations</a>
-          <a href="department.html?dept=Finance" role="menuitem">Finance</a>
-          <a href="department.html?dept=Human+Resources" role="menuitem">Human Resources</a>
-          <a href="department.html?dept=Information+Technology" role="menuitem">Information Technology</a>
-          <a href="department.html?dept=Safety" role="menuitem">Safety</a>
-          <a href="department.html?dept=Projects" role="menuitem">Projects</a>
-          <a href="department.html?dept=Marketing" role="menuitem">Marketing</a>
+          <a href="department.html#Operations" role="menuitem">Operations</a>
+          <a href="department.html#Finance" role="menuitem">Finance</a>
+          <a href="department.html#Human+Resources" role="menuitem">Human Resources</a>
+          <a href="department.html#Information+Technology" role="menuitem">Information Technology</a>
+          <a href="department.html#Safety" role="menuitem">Safety</a>
+          <a href="department.html#Projects" role="menuitem">Projects</a>
+          <a href="department.html#Marketing" role="menuitem">Marketing</a>
         </div>
       </div>
     </nav>
@@ -145,13 +145,13 @@
 <div id="mobileNav">
   <a href="index.html">Home</a>
   <div class="mobile-section-label">Departments</div>
-  <a href="department.html?dept=Operations">Operations</a>
-  <a href="department.html?dept=Finance">Finance</a>
-  <a href="department.html?dept=Human+Resources">Human Resources</a>
-  <a href="department.html?dept=Information+Technology">Information Technology</a>
-  <a href="department.html?dept=Safety">Safety</a>
-  <a href="department.html?dept=Projects">Projects</a>
-  <a href="department.html?dept=Marketing">Marketing</a>
+  <a href="department.html#Operations">Operations</a>
+  <a href="department.html#Finance">Finance</a>
+  <a href="department.html#Human+Resources">Human Resources</a>
+  <a href="department.html#Information+Technology">Information Technology</a>
+  <a href="department.html#Safety">Safety</a>
+  <a href="department.html#Projects">Projects</a>
+  <a href="department.html#Marketing">Marketing</a>
 </div>
 
 <!-- Breadcrumb -->
@@ -552,13 +552,19 @@ const DEPT_DATA = {
 /* ================================================================
    Render the page from data
    ================================================================ */
-(function () {
+function getRequestedDepartment() {
   const params = new URLSearchParams(window.location.search);
-  const key = decodeURIComponent((params.get('dept') || 'Operations').replace(/\+/g, ' '));
-  const d = DEPT_DATA[key] || DEPT_DATA['Operations'];
+  const rawDept = window.location.hash.slice(1) || params.get('dept') || 'Operations';
+  return decodeURIComponent(rawDept.replace(/\+/g, ' '));
+}
+
+function renderDepartment() {
+  const requestedKey = getRequestedDepartment();
+  const key = DEPT_DATA[requestedKey] ? requestedKey : 'Operations';
+  const d = DEPT_DATA[key];
 
   // Title / breadcrumb / hero
-  document.title = `Rice Companies – ${key}`;
+  document.title = `Rice Companies - ${key}`;
   document.getElementById('breadcrumbDept').textContent = key;
   document.getElementById('deptHeroTitle').textContent = key;
   document.getElementById('deptHero').style.background = d.heroBg;
@@ -637,7 +643,10 @@ const DEPT_DATA = {
     </a>
   `).join('');
 
-})();
+}
+
+renderDepartment();
+window.addEventListener('hashchange', renderDepartment);
 
 /* ================================================================
    Question form submit

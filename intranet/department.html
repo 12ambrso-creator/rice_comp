@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rice Companies Intranet – Department</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    #mobileNav {
+      display: none;
+      position: fixed;
+      top: calc(48px + 48px);
+      left: 0; right: 0; bottom: 0;
+      background: #fff;
+      z-index: 850;
+      overflow-y: auto;
+      border-top: 1px solid #e1dfdd;
+    }
+    #mobileNav a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 24px; font-size: 15px; color: #323130;
+      text-decoration: none; border-bottom: 1px solid #f3f2f1;
+    }
+    #mobileNav a:hover { background: #f3f2f1; }
+    #mobileNav .mobile-section-label {
+      padding: 10px 24px 4px; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; color: #a19f9d; letter-spacing: 0.5px;
+    }
+    .breadcrumb {
+      display: flex; align-items: center; gap: 6px;
+      padding: 10px 40px; font-size: 13px;
+      color: var(--text-secondary); background: var(--bg-card);
+      border-bottom: 1px solid var(--border-card); overflow-x: auto;
+    }
+    .breadcrumb a { color: var(--accent); }
+    .breadcrumb-sep { color: var(--text-muted); }
+
+    /* Department accent stripe on the left of webpart titles */
+    .dept-accent { display: inline-block; width: 4px; height: 18px; border-radius: 2px; margin-right: 8px; vertical-align: middle; flex-shrink: 0; }
+
+    /* Team card hover */
+    .team-card { cursor: default; border-radius: var(--radius-lg); padding: 8px; transition: background var(--transition); }
+    .team-card:hover { background: var(--bg-page); }
+
+    /* News card grid in dept page always 2 cols */
+    .dept-news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 20px; }
+    @media (max-width: 600px) { .dept-news-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- ===== MICROSOFT 365 SUITE BAR ===== -->
+<header class="suite-bar" role="banner">
+  <div class="suite-bar-left">
+    <button class="waffle-btn" id="waffleBtn" aria-label="Microsoft 365 apps" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+        <rect x="0" y="0" width="5" height="5"/><rect x="6.5" y="0" width="5" height="5"/><rect x="13" y="0" width="5" height="5"/>
+        <rect x="0" y="6.5" width="5" height="5"/><rect x="6.5" y="6.5" width="5" height="5"/><rect x="13" y="6.5" width="5" height="5"/>
+        <rect x="0" y="13" width="5" height="5"/><rect x="6.5" y="13" width="5" height="5"/><rect x="13" y="13" width="5" height="5"/>
+      </svg>
+    </button>
+    <a href="#" class="ms365-logo" aria-label="Microsoft 365">
+      <svg width="20" height="20" viewBox="0 0 23 23" fill="none">
+        <path d="M1 1h10v10H1V1z" fill="#f25022"/><path d="M12 1h10v10H12V1z" fill="#7fba00"/>
+        <path d="M1 12h10v10H1V12z" fill="#00a4ef"/><path d="M12 12h10v10H12V12z" fill="#ffb900"/>
+      </svg>
+      <span>Microsoft 365</span>
+    </a>
+    <span class="suite-divider">|</span>
+    <span class="suite-site-name">Rice Companies</span>
+  </div>
+  <div class="suite-bar-center">
+    <div class="suite-search-wrap">
+      <input class="suite-search" type="search" placeholder="Search in Rice Companies Intranet" />
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </div>
+  </div>
+  <div class="suite-bar-right">
+    <button class="suite-icon-btn" aria-label="Notifications">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="badge">3</span>
+    </button>
+    <button class="suite-icon-btn" aria-label="Settings">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06-.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <div class="user-avatar" title="Sonia">S</div>
+  </div>
+</header>
+
+<!-- ===== SITE NAVIGATION ===== -->
+<div class="site-header" role="navigation" aria-label="Site navigation">
+  <div class="site-header-inner">
+    <a href="index.html" class="site-logo" aria-label="Rice Companies Home">
+      <div class="site-logo-mark" style="font-style:italic;letter-spacing:-1px;">R</div>
+      <span class="site-logo-text">Rice Companies</span>
+    </a>
+    <nav class="site-nav" id="siteNav">
+      <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">Company <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><polyline points="2,4 6,8 10,4"/></svg></a>
+        <div class="nav-dropdown" role="menu">
+          <a href="#" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>About Rice Companies</a>
+          <a href="#" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Locations</a>
+          <a href="#" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>Blueprint 2030</a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="#" class="nav-link">News</a></div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">Resources <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><polyline points="2,4 6,8 10,4"/></svg></a>
+        <div class="nav-dropdown" role="menu" style="min-width:220px;">
+          <a href="#" role="menuitem">Benefits</a>
+          <a href="#" role="menuitem">HR</a>
+          <a href="#" role="menuitem">Handbook</a>
+          <a href="#" role="menuitem">IT</a>
+          <a href="#" role="menuitem">Marketing</a>
+          <a href="#" role="menuitem">Butler Forms</a>
+          <a href="#" role="menuitem">Safety</a>
+          <a href="#" role="menuitem">Suppliers/Vendors</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link active">Departments <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><polyline points="2,4 6,8 10,4"/></svg></a>
+        <div class="nav-dropdown" role="menu">
+          <a href="department.html?dept=Operations" role="menuitem">Operations</a>
+          <a href="department.html?dept=Finance" role="menuitem">Finance</a>
+          <a href="department.html?dept=Human+Resources" role="menuitem">Human Resources</a>
+          <a href="department.html?dept=Information+Technology" role="menuitem">Information Technology</a>
+          <a href="department.html?dept=Safety" role="menuitem">Safety</a>
+          <a href="department.html?dept=Projects" role="menuitem">Projects</a>
+          <a href="department.html?dept=Marketing" role="menuitem">Marketing</a>
+        </div>
+      </div>
+    </nav>
+    <div class="site-header-actions">
+      <button class="header-icon-btn" aria-label="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+      <button class="header-icon-btn" aria-label="Edit page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+      <button class="header-icon-btn hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Nav -->
+<div id="mobileNav">
+  <a href="index.html">Home</a>
+  <div class="mobile-section-label">Departments</div>
+  <a href="department.html?dept=Operations">Operations</a>
+  <a href="department.html?dept=Finance">Finance</a>
+  <a href="department.html?dept=Human+Resources">Human Resources</a>
+  <a href="department.html?dept=Information+Technology">Information Technology</a>
+  <a href="department.html?dept=Safety">Safety</a>
+  <a href="department.html?dept=Projects">Projects</a>
+  <a href="department.html?dept=Marketing">Marketing</a>
+</div>
+
+<!-- Breadcrumb -->
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="index.html">Home</a>
+  <span class="breadcrumb-sep">&#8250;</span>
+  <a href="#">Departments</a>
+  <span class="breadcrumb-sep">&#8250;</span>
+  <span id="breadcrumbDept"></span>
+</nav>
+
+<!-- ===== DEPARTMENT HERO ===== -->
+<section class="dept-hero" id="deptHero" aria-labelledby="deptHeroTitle">
+  <div class="dept-hero-bg" id="deptHeroBg"></div>
+  <div class="hero-logo-watermark" style="bottom:16px;right:24px;">
+    <div class="hero-logo-circle" style="width:44px;height:44px;font-size:20px;"><em>R</em></div>
+    <div class="hero-logo-wordmark" style="font-size:9px;">Rice Companies</div>
+  </div>
+  <div class="dept-hero-content" style="max-width:1600px;margin:0 auto;">
+    <div class="dept-hero-label">Department</div>
+    <h1 class="dept-hero-title" id="deptHeroTitle"></h1>
+  </div>
+</section>
+
+<!-- ===== DEPARTMENT PAGE CONTENT ===== -->
+<main class="page-content" id="mainContent">
+
+  <!-- LEFT / MAIN COLUMN -->
+  <div class="main-col">
+
+    <!-- Department News -->
+    <section class="webpart" aria-labelledby="deptNewsTitle">
+      <div class="webpart-header">
+        <h2 class="webpart-title" id="deptNewsTitle">
+          <span class="dept-accent" id="newsAccent"></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0c0 1.1.9 2 2 2z"/></svg>
+          <span id="newsTitleText"></span>
+        </h2>
+        <a href="#" class="webpart-see-all" id="newsAllLink">See all news</a>
+      </div>
+      <div class="dept-news-grid" id="newsGrid"></div>
+    </section>
+
+    <!-- Department Resources -->
+    <section class="webpart" aria-labelledby="resourcesTitle">
+      <div class="webpart-header">
+        <h2 class="webpart-title" id="resourcesTitle">
+          <span class="dept-accent" id="resourcesAccent"></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span id="resourcesTitleText"></span>
+        </h2>
+        <a href="#" class="webpart-see-all">View all</a>
+      </div>
+      <div class="resources-grid" id="resourcesGrid"></div>
+    </section>
+
+  </div>
+
+  <!-- RIGHT / SIDEBAR COLUMN -->
+  <aside class="sidebar-col">
+
+    <!-- Team -->
+    <section class="webpart" aria-labelledby="teamTitle">
+      <div class="webpart-header">
+        <h2 class="webpart-title" id="teamTitle">
+          <span class="dept-accent" id="teamAccent"></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Team
+        </h2>
+        <a href="#" class="webpart-see-all">View directory</a>
+      </div>
+      <div class="team-grid" id="teamGrid"></div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="webpart" aria-labelledby="quickLinksTitle">
+      <div class="webpart-header">
+        <h2 class="webpart-title" id="quickLinksTitle">
+          <span class="dept-accent" id="linksAccent"></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Quick Links
+        </h2>
+      </div>
+      <div class="quick-links-list" id="quickLinksList"></div>
+    </section>
+
+    <!-- Submit a Question -->
+    <section class="webpart" aria-labelledby="questionTitle">
+      <div class="webpart-header">
+        <h2 class="webpart-title" id="questionTitle">
+          <span class="dept-accent" id="questionAccent"></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Submit a Question
+        </h2>
+      </div>
+      <form class="question-form" id="questionForm" novalidate>
+        <p style="font-size:13px;color:var(--text-secondary);" id="questionPrompt"></p>
+        <div>
+          <label for="questionText" style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Your Question</label>
+          <textarea id="questionText" name="question" placeholder="Type your question here..." required></textarea>
+        </div>
+        <div>
+          <label for="questionEmail" style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Your Email (optional)</label>
+          <input type="email" id="questionEmail" name="email" placeholder="your.name@ricecompanies.com" style="width:100%;padding:8px 12px;border:1px solid var(--border-card);border-radius:var(--radius);font-family:inherit;font-size:13px;outline:none;transition:border-color 150ms ease;" />
+        </div>
+        <div class="question-form-row">
+          <button type="submit" class="btn btn-primary btn-sm" id="questionSubmitBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9 22,2"/></svg>
+            Submit
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </aside>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer" role="contentinfo">
+  <div><strong style="color:#fff;">Rice Companies Intranet</strong> &copy; 2026 Rice Companies. All rights reserved.</div>
+  <nav class="footer-links" aria-label="Footer links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Use</a>
+    <a href="#">Accessibility</a>
+    <a href="#">IT Support</a>
+    <a href="#">Site Feedback</a>
+  </nav>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+/* ================================================================
+   Department Data – one object per department
+   ================================================================ */
+const DEPT_DATA = {
+
+  'Operations': {
+    color: '#1a5276',
+    colorLight: '#d6eaf8',
+    heroBg: 'linear-gradient(135deg,#0d2137 0%,#1a5276 55%,#2980b9 100%)',
+    heroImage: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=70',
+    news: [
+      { label: 'Update', labelBg: 'linear-gradient(135deg,#1a5276,#2980b9)', title: 'Q1 Operations Review: Productivity Up 8% YOY', date: 'Apr 10, 2026', excerpt: 'The Operations team delivered an 8% year-over-year productivity increase, driven by improved scheduling and equipment utilization across all active sites.' },
+      { label: 'Process', labelBg: 'linear-gradient(135deg,#107c10,#0078d4)', title: 'New Field Reporting Process Launches May 1', date: 'Apr 6, 2026', excerpt: 'Starting May 1, all field supervisors will use the updated Procore daily reporting templates. Training sessions available through April.' }
+    ],
+    resources: [
+      { icon: 'ql-blue', label: 'SOPs & Procedures', type: 'SharePoint Folder' },
+      { icon: 'ql-green', label: 'Budget Tracker', type: 'Excel – OneDrive' },
+      { icon: 'ql-orange', label: 'Procore Projects', type: 'External App' },
+      { icon: 'ql-teal', label: 'Open Asset Library', type: 'Project Photos' },
+      { icon: 'ql-purple', label: 'Safety Reports', type: 'SharePoint List' },
+      { icon: 'ql-red', label: 'OxBlue Cameras', type: 'Live Job Cams' }
+    ],
+    team: [
+      { initials: 'RG', name: 'R. Garcia', role: 'VP, Operations', color: '#1a5276' },
+      { initials: 'SJ', name: 'S. Johnson', role: 'Project Manager', color: '#038387' },
+      { initials: 'MC', name: 'M. Chen', role: 'Site Supervisor', color: '#107c10' },
+      { initials: 'AP', name: 'A. Patel', role: 'Sr. Estimator', color: '#8764b8' },
+      { initials: 'TR', name: 'T. Reed', role: 'Safety Officer', color: '#d83b01' },
+      { initials: 'LK', name: 'L. Kim', role: 'Field Engineer', color: '#0078d4' }
+    ],
+    links: [
+      'Procore – Active Projects',
+      'OxBlue Camera Portal',
+      'Daily Field Reports (Procore)',
+      'Safety Incident Form',
+      'Equipment Request Form',
+      'Employee Directory',
+      'Open Asset – Project Photos'
+    ],
+    questionPrompt: 'Have a question for the Operations team? We\'ll respond within 2 business days.'
+  },
+
+  'Finance': {
+    color: '#107c10',
+    colorLight: '#e9f5e9',
+    heroBg: 'linear-gradient(135deg,#0a4a0a 0%,#107c10 55%,#4caf50 100%)',
+    heroImage: 'https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=1200&q=70',
+    news: [
+      { label: 'Financial', labelBg: 'linear-gradient(135deg,#107c10,#388e3c)', title: 'Q1 2026 Financial Results: Revenue Up 14% vs. Prior Year', date: 'Apr 14, 2026', excerpt: 'Rice Companies posted strong Q1 results with a 14% revenue increase. Gross margins improved 2.1 points driven by favorable project mix and cost controls.' },
+      { label: 'Planning', labelBg: 'linear-gradient(135deg,#0f3460,#1a5276)', title: 'FY2027 Budget Planning Season Opens May 15', date: 'Apr 9, 2026', excerpt: 'Department heads should submit preliminary FY2027 budget requests by June 1. Templates and guidance are available on the Finance SharePoint site.' }
+    ],
+    resources: [
+      { icon: 'ql-green', label: 'Budget Templates (FY27)', type: 'Excel – SharePoint' },
+      { icon: 'ql-blue', label: 'AP/AR Portal', type: 'External App' },
+      { icon: 'ql-orange', label: 'Expense Reports (Concur)', type: 'External App' },
+      { icon: 'ql-teal', label: 'Chart of Accounts', type: 'SharePoint Document' },
+      { icon: 'ql-purple', label: 'Financial Dashboards', type: 'Power BI' },
+      { icon: 'ql-navy', label: 'Vendor Payment Schedule', type: 'SharePoint List' }
+    ],
+    team: [
+      { initials: 'PW', name: 'P. Wilson', role: 'CFO', color: '#107c10' },
+      { initials: 'NL', name: 'N. Lee', role: 'Controller', color: '#1a5276' },
+      { initials: 'JB', name: 'J. Barnes', role: 'Sr. Accountant', color: '#038387' },
+      { initials: 'KR', name: 'K. Ross', role: 'AP Specialist', color: '#8764b8' },
+      { initials: 'DH', name: 'D. Huang', role: 'Financial Analyst', color: '#d83b01' },
+      { initials: 'ML', name: 'M. Lopez', role: 'Payroll Manager', color: '#5c1217' }
+    ],
+    links: [
+      'Concur – Expense Reports',
+      'AP/AR Portal',
+      'Budget Request Form',
+      'Financial Dashboards (Power BI)',
+      'Vendor Setup Form',
+      'Mileage Reimbursement Form',
+      'PO Request Portal'
+    ],
+    questionPrompt: 'Have a billing, budget, or expense question for Finance? We\'ll respond within 1 business day.'
+  },
+
+  'Human Resources': {
+    color: '#8764b8',
+    colorLight: '#f0e6f8',
+    heroBg: 'linear-gradient(135deg,#4a2570 0%,#8764b8 55%,#b39ddb 100%)',
+    heroImage: 'https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?w=1200&q=70',
+    news: [
+      { label: 'Benefits', labelBg: 'linear-gradient(135deg,#8764b8,#b39ddb)', title: 'Open Enrollment Now Open Through May 15', date: 'Apr 17, 2026', excerpt: 'Annual benefits open enrollment is now open. Review your plan options, add dependents, and update HSA contributions before the May 15 deadline.' },
+      { label: 'Culture', labelBg: 'linear-gradient(135deg,#5c1217,#8764b8)', title: '2026 Employee Engagement Survey Results Are In', date: 'Apr 3, 2026', excerpt: 'Overall engagement scores increased to 82% — our highest ever. Thank you to everyone who participated. Leadership will share action plans in May.' }
+    ],
+    resources: [
+      { icon: 'ql-purple', label: 'Employee Handbook', type: 'SharePoint Document' },
+      { icon: 'ql-blue', label: 'Benefits Portal (ADP)', type: 'External App' },
+      { icon: 'ql-green', label: 'PTO Request Form', type: 'MS Forms' },
+      { icon: 'ql-orange', label: 'New Hire Checklist', type: 'SharePoint List' },
+      { icon: 'ql-teal', label: 'Performance Review Portal', type: 'External App' },
+      { icon: 'ql-red', label: 'Open Job Postings', type: 'External – Indeed' }
+    ],
+    team: [
+      { initials: 'CR', name: 'C. Rodriguez', role: 'HR Director', color: '#8764b8' },
+      { initials: 'TA', name: 'T. Adams', role: 'Recruiter', color: '#5c1217' },
+      { initials: 'BM', name: 'B. Moore', role: 'Benefits Admin', color: '#107c10' },
+      { initials: 'EJ', name: 'E. James', role: 'HR Generalist', color: '#0078d4' },
+      { initials: 'OW', name: 'O. Williams', role: 'Payroll Specialist', color: '#038387' },
+      { initials: 'FN', name: 'F. Nguyen', role: 'Training Coord.', color: '#d83b01' }
+    ],
+    links: [
+      'ADP – Payroll & Time',
+      'Open Enrollment Portal',
+      'PTO Request Form',
+      'Job Postings – Internal',
+      'Performance Review Portal',
+      'Employee Handbook (PDF)',
+      'Report a Concern (Anonymous)'
+    ],
+    questionPrompt: 'Have a benefits, payroll, or HR question? Our team will respond within 1 business day.'
+  },
+
+  'Information Technology': {
+    color: '#0078d4',
+    colorLight: '#deecf9',
+    heroBg: 'linear-gradient(135deg,#003d73 0%,#0078d4 55%,#40a9ff 100%)',
+    heroImage: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=70',
+    news: [
+      { label: 'Maintenance', labelBg: 'linear-gradient(135deg,#0078d4,#40a9ff)', title: 'Planned System Maintenance: Saturday April 26, 12–4 AM', date: 'Apr 16, 2026', excerpt: 'The IT team will perform scheduled server maintenance on Saturday April 26 from midnight to 4 AM. SharePoint, email, and Teams may be intermittently unavailable.' },
+      { label: 'Rollout', labelBg: 'linear-gradient(135deg,#107c10,#0078d4)', title: 'Microsoft Copilot Pilot Program Launching May 1', date: 'Apr 11, 2026', excerpt: '50 pilot seats of Microsoft 365 Copilot are available for the May rollout. Submit your interest by April 25 via the IT request form.' }
+    ],
+    resources: [
+      { icon: 'ql-blue', label: 'IT Help Desk Portal', type: 'External App' },
+      { icon: 'ql-teal', label: 'Microsoft 365 Admin', type: 'M365 Portal' },
+      { icon: 'ql-orange', label: 'Software Request Form', type: 'MS Forms' },
+      { icon: 'ql-green', label: 'VPN / Remote Access', type: 'External App' },
+      { icon: 'ql-purple', label: 'IT Asset Inventory', type: 'SharePoint List' },
+      { icon: 'ql-navy', label: 'Network & Infrastructure', type: 'Internal Wiki' }
+    ],
+    team: [
+      { initials: 'VH', name: 'V. Hassan', role: 'IT Director', color: '#0078d4' },
+      { initials: 'RC', name: 'R. Clark', role: 'Systems Admin', color: '#003d73' },
+      { initials: 'JS', name: 'J. Singh', role: 'Help Desk Lead', color: '#038387' },
+      { initials: 'AM', name: 'A. Martinez', role: 'Network Engineer', color: '#107c10' },
+      { initials: 'TK', name: 'T. Kim', role: 'Security Analyst', color: '#5c1217' },
+      { initials: 'PN', name: 'P. Novak', role: 'Developer', color: '#8764b8' }
+    ],
+    links: [
+      'IT Help Desk Ticket',
+      'Software Request Form',
+      'VPN / Remote Access Setup',
+      'Password Reset (Self-Service)',
+      'New Employee IT Setup',
+      'Microsoft 365 Status Page',
+      'Report a Security Issue'
+    ],
+    questionPrompt: 'Submit a technical question or issue. For urgent requests, call the Help Desk at x4357.'
+  },
+
+  'Safety': {
+    color: '#d83b01',
+    colorLight: '#fdf2e9',
+    heroBg: 'linear-gradient(135deg,#7d1f00 0%,#d83b01 55%,#f4511e 100%)',
+    heroImage: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=50',
+    news: [
+      { label: 'Achievement', labelBg: 'linear-gradient(135deg,#d83b01,#f4511e)', title: 'Zero Lost-Time Incidents Across All Sites in Q1 2026', date: 'Apr 8, 2026', excerpt: 'Congratulations to every crew member and supervisor. We achieved zero lost-time incidents across all active job sites in Q1 — our best quarter on record. Thank you for making safety the priority every single day.' },
+      { label: 'Compliance', labelBg: 'linear-gradient(135deg,#5c1217,#d83b01)', title: 'New OSHA Regulations Take Effect May 1 – Training Required', date: 'Apr 4, 2026', excerpt: 'Updated OSHA regulations for commercial construction take effect May 1. All field employees must complete the 30-minute compliance module before then. Access the training through the link below.' }
+    ],
+    resources: [
+      { icon: 'ql-red', label: 'Incident Report Form', type: 'MS Forms' },
+      { icon: 'ql-orange', label: 'Safety Training Portal', type: 'External App' },
+      { icon: 'ql-blue', label: 'OSHA Compliance Library', type: 'SharePoint Folder' },
+      { icon: 'ql-green', label: 'Job Hazard Analysis', type: 'SharePoint List' },
+      { icon: 'ql-purple', label: 'Safety Inspection Log', type: 'MS Forms / SP List' },
+      { icon: 'ql-teal', label: 'PPE Request Form', type: 'MS Forms' }
+    ],
+    team: [
+      { initials: 'DM', name: 'D. Martinez', role: 'Safety Director', color: '#d83b01' },
+      { initials: 'KF', name: 'K. Foster', role: 'Safety Manager', color: '#7d1f00' },
+      { initials: 'JO', name: 'J. Ortega', role: 'Safety Officer', color: '#5c1217' },
+      { initials: 'SR', name: 'S. Reed', role: 'Safety Officer', color: '#d83b01' },
+      { initials: 'MT', name: 'M. Torres', role: 'Training Coord.', color: '#038387' },
+      { initials: 'LW', name: 'L. Walsh', role: 'Compliance Spec.', color: '#0078d4' }
+    ],
+    links: [
+      'Report an Incident',
+      'Near-Miss Report Form',
+      'Safety Training Portal',
+      'OSHA 300 Log',
+      'PPE Request Form',
+      'Job Hazard Analysis (JHA)',
+      'Emergency Contact Sheet'
+    ],
+    questionPrompt: 'Have a safety concern or question? All submissions are reviewed within 4 hours. For emergencies, call 911 first then contact your supervisor.'
+  },
+
+  'Projects': {
+    color: '#038387',
+    colorLight: '#e6f4f1',
+    heroBg: 'linear-gradient(135deg,#014f52 0%,#038387 55%,#00bcd4 100%)',
+    heroImage: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=60',
+    news: [
+      { label: 'Milestone', labelBg: 'linear-gradient(135deg,#038387,#00bcd4)', title: 'Downtown Tower Phase 2 – Topping Out Ceremony April 30', date: 'Apr 19, 2026', excerpt: 'We\'re celebrating a major milestone on the Downtown Tower project. Join us April 30 at 10 AM for the topping out ceremony. RSVP to the Projects team.' },
+      { label: 'New Award', labelBg: 'linear-gradient(135deg,#5c1217,#8764b8)', title: 'Riverfront Development Breaks Ground This Summer', date: 'Apr 12, 2026', excerpt: 'The Rice Companies Projects team kicks off the $42M Riverfront Mixed-Use development in July. Site prep begins June 15. All PMs briefed at the April 22 kick-off meeting.' }
+    ],
+    resources: [
+      { icon: 'ql-teal', label: 'Procore – All Projects', type: 'External App' },
+      { icon: 'ql-blue', label: 'Open Asset – Photo Library', type: 'External App' },
+      { icon: 'ql-orange', label: 'OxBlue Camera Portal', type: 'External App' },
+      { icon: 'ql-green', label: 'Project Status Dashboard', type: 'Power BI' },
+      { icon: 'ql-purple', label: 'Subcontractor Database', type: 'SharePoint List' },
+      { icon: 'ql-red', label: 'RFI / Submittal Tracker', type: 'Procore' }
+    ],
+    team: [
+      { initials: 'BT', name: 'B. Thompson', role: 'Director of Projects', color: '#038387' },
+      { initials: 'RG', name: 'R. Garcia', role: 'Sr. Project Manager', color: '#014f52' },
+      { initials: 'TW', name: 'T. Williams', role: 'Project Manager', color: '#0078d4' },
+      { initials: 'SP', name: 'S. Patel', role: 'Project Manager', color: '#107c10' },
+      { initials: 'AK', name: 'A. Kim', role: 'Project Engineer', color: '#8764b8' },
+      { initials: 'JL', name: 'J. Liu', role: 'Field Coordinator', color: '#d83b01' }
+    ],
+    links: [
+      'Procore – Active Projects',
+      'Open Asset Library',
+      'OxBlue Live Cameras',
+      'Project Status Report (Power BI)',
+      'Subcontractor Bid Portal',
+      'Change Order Request',
+      'RFI Submittal Tracker'
+    ],
+    questionPrompt: 'Have a question about an active project or need project support? The Projects team will respond within 1 business day.'
+  },
+
+  'Marketing': {
+    color: '#5c1217',
+    colorLight: '#fde8ea',
+    heroBg: 'linear-gradient(135deg,#3a0a0e 0%,#5c1217 55%,#9c2730 100%)',
+    heroImage: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1200&q=70',
+    news: [
+      { label: 'Brand', labelBg: 'linear-gradient(135deg,#5c1217,#9c2730)', title: 'Updated Brand Guidelines Now Available – Review Required', date: 'Apr 15, 2026', excerpt: 'The refreshed Rice Companies brand guidelines are live on SharePoint. All departments should review by May 1. Key updates include new logo usage rules, typography, and photo standards.' },
+      { label: 'Campaign', labelBg: 'linear-gradient(135deg,#8764b8,#5c1217)', title: 'Spring 2026 Recruitment Campaign Launches April 28', date: 'Apr 7, 2026', excerpt: 'Our spring hiring push goes live April 28 across LinkedIn, Indeed, and local market channels. 40 open roles will be featured. Employees: share and help us find great candidates!' }
+    ],
+    resources: [
+      { icon: 'ql-red', label: 'Brand Guidelines (PDF)', type: 'SharePoint Document' },
+      { icon: 'ql-blue', label: 'Open Asset – Photo Library', type: 'External App' },
+      { icon: 'ql-orange', label: 'Social Media Calendar', type: 'SharePoint / Planner' },
+      { icon: 'ql-green', label: 'Logo & Asset Downloads', type: 'SharePoint Folder' },
+      { icon: 'ql-purple', label: 'Campaign Dashboard', type: 'Power BI' },
+      { icon: 'ql-teal', label: 'Content Request Form', type: 'MS Forms' }
+    ],
+    team: [
+      { initials: 'EV', name: 'E. Vasquez', role: 'Marketing Director', color: '#5c1217' },
+      { initials: 'CR', name: 'C. Reid', role: 'Sr. Designer', color: '#9c2730' },
+      { initials: 'ZA', name: 'Z. Ahmed', role: 'Content Strategist', color: '#8764b8' },
+      { initials: 'HD', name: 'H. Davis', role: 'Social Media Mgr', color: '#0078d4' },
+      { initials: 'IL', name: 'I. Larsen', role: 'Digital Marketing', color: '#107c10' },
+      { initials: 'MK', name: 'M. Kim', role: 'Video Producer', color: '#038387' }
+    ],
+    links: [
+      'Brand Guidelines (PDF)',
+      'Logo & Asset Downloads',
+      'Content Request Form',
+      'Open Asset Photo Library',
+      'Social Media Calendar',
+      'Campaign Performance Dashboard',
+      'Press Release Archive'
+    ],
+    questionPrompt: 'Need content, design support, or have a brand question? Submit your request and we\'ll follow up within 2 business days.'
+  }
+
+};
+
+/* ================================================================
+   Render the page from data
+   ================================================================ */
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const key = decodeURIComponent((params.get('dept') || 'Operations').replace(/\+/g, ' '));
+  const d = DEPT_DATA[key] || DEPT_DATA['Operations'];
+
+  // Title / breadcrumb / hero
+  document.title = `Rice Companies – ${key}`;
+  document.getElementById('breadcrumbDept').textContent = key;
+  document.getElementById('deptHeroTitle').textContent = key;
+  document.getElementById('deptHero').style.background = d.heroBg;
+  const heroBg = document.getElementById('deptHeroBg');
+  if (heroBg) {
+    heroBg.style.backgroundImage = `url('${d.heroImage}')`;
+    heroBg.style.backgroundSize = 'cover';
+    heroBg.style.backgroundPosition = 'center';
+    heroBg.style.opacity = '0.2';
+  }
+
+  // Accent color stripes
+  ['newsAccent','resourcesAccent','teamAccent','linksAccent','questionAccent'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.background = d.color;
+  });
+
+  // Submit button color
+  const submitBtn = document.getElementById('questionSubmitBtn');
+  if (submitBtn) submitBtn.style.background = d.color;
+
+  // Section headings
+  document.getElementById('newsTitleText').textContent = `${key} News`;
+  document.getElementById('newsAllLink').textContent = `All ${key} news`;
+  document.getElementById('resourcesTitleText').textContent = `${key} Resources`;
+  document.getElementById('questionPrompt').textContent = d.questionPrompt;
+
+  // ---- News cards ----
+  const newsGrid = document.getElementById('newsGrid');
+  newsGrid.innerHTML = d.news.map(n => `
+    <a href="#" class="news-card">
+      <div class="news-card-img" style="background:${n.labelBg};">
+        <span class="news-card-category">${n.label}</span>
+      </div>
+      <div class="news-card-body">
+        <div class="news-card-title">${n.title}</div>
+        <div class="news-card-meta">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          ${n.date}
+        </div>
+        <div class="news-card-excerpt">${n.excerpt}</div>
+      </div>
+    </a>
+  `).join('');
+
+  // ---- Resources ----
+  const resourcesGrid = document.getElementById('resourcesGrid');
+  resourcesGrid.innerHTML = d.resources.map(r => `
+    <a href="#" class="resource-card">
+      <div class="resource-icon ${r.icon}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+      </div>
+      <div class="resource-info">
+        <div class="resource-name">${r.label}</div>
+        <div class="resource-type">${r.type}</div>
+      </div>
+    </a>
+  `).join('');
+
+  // ---- Team ----
+  const teamGrid = document.getElementById('teamGrid');
+  teamGrid.innerHTML = d.team.map(m => `
+    <div class="team-card">
+      <div class="team-avatar" style="background:${m.color};">${m.initials}</div>
+      <div class="team-name">${m.name}</div>
+      <div class="team-role">${m.role}</div>
+    </div>
+  `).join('');
+
+  // ---- Quick Links ----
+  const linksList = document.getElementById('quickLinksList');
+  linksList.innerHTML = d.links.map(lnk => `
+    <a href="#" class="quick-link-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="${d.color}" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      ${lnk}
+    </a>
+  `).join('');
+
+})();
+
+/* ================================================================
+   Question form submit
+   ================================================================ */
+document.getElementById('questionForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  if (!document.getElementById('questionText').value.trim()) return;
+  document.getElementById('questionText').value = '';
+  document.getElementById('questionEmail').value = '';
+  const msg = document.createElement('p');
+  msg.style.cssText = 'font-size:13px;color:var(--success);font-weight:600;margin-top:4px;';
+  msg.textContent = "Your question has been submitted. We'll follow up shortly!";
+  this.appendChild(msg);
+  setTimeout(() => msg.remove(), 5000);
+});
+</script>
+</body>
+</html>
